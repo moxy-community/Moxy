@@ -14,3 +14,11 @@
 -keep class moxy.** { *; }
 # Don't warn about unresolved references of coroutines, androidx classes etc
 -dontwarn moxy.**
+
+# R8 with full mode can remove *Command classes with same signature which breaks command queue
+# More info: https://github.com/moxy-community/Moxy/issues/141
+-keep,allowobfuscation,allowshrinking class * extends moxy.viewstate.ViewCommand { *; }
+# R8 with full mode removes custom strategy default constructor
+-keepclassmembers class * extends moxy.viewstate.strategy.StateStrategy {
+    <init>();
+}
