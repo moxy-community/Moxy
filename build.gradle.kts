@@ -6,39 +6,30 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:4.1.3")
+        classpath("com.android.tools.build:gradle:9.0.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}")
         classpath("org.jetbrains.kotlin:kotlin-serialization:${Versions.kotlin}")
-        classpath("com.google.dagger:hilt-android-gradle-plugin:2.35.1")
+        classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin:$kspVersion")
+        classpath("com.google.dagger:hilt-android-gradle-plugin:2.60")
     }
 }
 
 plugins {
-    id("com.github.ben-manes.versions") version "0.31.0"
-    id("org.jetbrains.dokka") version "1.4.32"
-    id("com.vanniktech.maven.publish") version "0.15.1" apply false
+    id("com.github.ben-manes.versions") version "0.51.0"
+    id("org.jetbrains.dokka") version "1.9.20"
+    id("com.vanniktech.maven.publish") version "0.29.0" apply false
 }
 
 subprojects {
     repositories {
         google()
         mavenCentral()
-        maven {
-            setUrl("https://kotlin.bintray.com/kotlinx")
-            content {
-                includeGroup("org.jetbrains.kotlinx")
-            }
-        }
+    }
 
-        val repo = maven {
-            url = rootProject.file("build/localMavenPublish").toURI()
-            content {
-                includeGroup("com.github.moxy-community")
-            }
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
         }
-        // The only way to put the repository to the top using public api
-        remove(repo)
-        addFirst(repo)
     }
 }
 
@@ -63,7 +54,7 @@ subprojects {
 }
 
 fun isNonStable(version: String): Boolean {
-    val stableKeyword = listOf("RELEASE", "FINAL", "GA").any { version.toUpperCase().contains(it) }
+    val stableKeyword = listOf("RELEASE", "FINAL", "GA").any { version.uppercase().contains(it) }
     val regex = "^[0-9,.v-]+(-r)?$".toRegex()
     val isStable = stableKeyword || regex.matches(version)
     return isStable.not()

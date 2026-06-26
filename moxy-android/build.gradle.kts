@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    compileSdkVersion(29)
+    namespace = "com.github.moxy_community.moxy.android"
+    compileSdk = 34
 
     defaultConfig {
-        minSdkVersion(14)
-        targetSdkVersion(29)
+        minSdk = 21
 
-        consumerProguardFiles("/moxy/src/main/resources/META-INF/proguard/moxy.pro")
+        consumerProguardFiles("../moxy/src/main/resources/META-INF/proguard/moxy.pro")
     }
 
     buildFeatures {

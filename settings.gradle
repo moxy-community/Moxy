@@ -1,6 +1,7 @@
 include ':moxy'
 include ':moxy-android'
 include ':moxy-compiler'
+include ':moxy-compiler-ksp'
 include ':moxy-app-compat'
 include ':moxy-androidx'
 include ':moxy-material'
@@ -19,5 +20,6 @@ project(':moxy').projectDir = new File('moxy')
 project(':moxy-androidx').projectDir = new File('moxy-androidx')
 project(':moxy-app-compat').projectDir = new File('moxy-app-compat')
 project(':moxy-compiler').projectDir = new File('moxy-compiler')
+project(':moxy-compiler-ksp').projectDir = new File('moxy-compiler-ksp')
 project(':moxy-android').projectDir = new File('moxy-android')
 project(':moxy-material').projectDir = new File('moxy-material')
