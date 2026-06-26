@@ -21,6 +21,9 @@ public class PresentersBinderTest extends CompilerTest {
             "target.SimpleInjectPresenterTarget",
             "target.SimpleProvidePresenterTarget",
             "target.GenericPresenterTarget",
+            "target.TagPresenterTarget",
+            "target.ParentTarget",
+            "target.ChildTarget",
         };
     }
 
